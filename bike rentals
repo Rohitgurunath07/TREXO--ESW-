@@ -1,0 +1,70 @@
+{
+  "name": "BikeRental",
+  "type": "object",
+  "properties": {
+    "bike_id": {
+      "type": "string",
+      "description": "Reference to the rented bike"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email of the renter"
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Rental start time"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Rental end time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "cancelled"
+      ],
+      "default": "active",
+      "description": "Rental status"
+    },
+    "start_location": {
+      "type": "string",
+      "description": "Where the rental started"
+    },
+    "end_location": {
+      "type": "string",
+      "description": "Where the rental ended"
+    },
+    "total_cost": {
+      "type": "number",
+      "description": "Total rental cost"
+    },
+    "distance_traveled": {
+      "type": "number",
+      "description": "Distance traveled in km"
+    }
+  },
+  "required": [
+    "bike_id",
+    "user_email",
+    "start_time",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}
